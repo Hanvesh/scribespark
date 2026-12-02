@@ -83,12 +83,17 @@ class SelectionResultDialog(QDialog):
         self.copy_btn = QPushButton("Copy")
         self.copy_btn.setEnabled(False)
         self.copy_btn.clicked.connect(self.copy_result)
+        self.clear_btn = QPushButton("Clear")
+        self.clear_btn.setObjectName("secondaryButton")
+        self.clear_btn.setEnabled(False)
+        self.clear_btn.clicked.connect(self.clear_result)
         self.replace_btn = QPushButton("Copy & return")
         self.replace_btn.setEnabled(False)
         self.replace_btn.setToolTip("Copy the rewrite, close this dialog, then press Ctrl+V in the original field")
         self.replace_btn.clicked.connect(self.replace_in_original_app)
         actions.addWidget(self.close_btn)
         actions.addStretch(1)
+        actions.addWidget(self.clear_btn)
         actions.addWidget(self.copy_btn)
         actions.addWidget(self.replace_btn)
         layout.addLayout(actions)
@@ -184,6 +189,7 @@ class SelectionResultDialog(QDialog):
         self.status.setText("Rewrite ready")
         has_result = bool(self.result.toPlainText().strip())
         self.copy_btn.setEnabled(has_result)
+        self.clear_btn.setEnabled(has_result)
         self.replace_btn.setEnabled(has_result)
 
     def failed(self, message):
@@ -191,6 +197,13 @@ class SelectionResultDialog(QDialog):
         self.status.setText("Could not optimize")
         self.error_detail.setText(f"{message}\n\nUse ↗ to open the full editor and check provider settings.")
         self.error_detail.show()
+
+    def clear_result(self):
+        self.result.clear()
+        self.copy_btn.setEnabled(False)
+        self.clear_btn.setEnabled(False)
+        self.replace_btn.setEnabled(False)
+        self.status.setText("Rewrite cleared")
 
     def copy_result(self):
         value = self.result.toPlainText().strip()

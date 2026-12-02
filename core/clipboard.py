@@ -18,12 +18,21 @@ def read_clipboard():
 def copy_text(value):
     if not shutil.which("wl-copy"):
         raise RuntimeError("Install wl-clipboard: sudo apt install wl-clipboard")
-    result = subprocess.run(
-        ["wl-copy", "--type", "text/plain;charset=utf-8"], input=value,
-        text=True, capture_output=True, timeout=5
-    )
+    try:
+        result = subprocess.run(
+            ["wl-copy", "--type", "text/plain;charset=utf-8"],
+            input=value,
+            text=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=5,
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError("Clipboard write timed out.") from exc
+    except OSError as exc:
+        raise RuntimeError(f"Clipboard write failed: {exc}") from exc
     if result.returncode:
-        raise RuntimeError(result.stderr.strip() or "Clipboard write failed.")
+        raise RuntimeError("Clipboard write failed.")
 
 def get_selected_text():
     return read_primary_selection() or read_clipboard()

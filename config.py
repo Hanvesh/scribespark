@@ -1,0 +1,5 @@
+APP_NAME = "ScribeSpark"
+OLLAMA_GENERATE_URL = "http://127.0.0.1:11434/api/generate"
+OLLAMA_TAGS_URL = "http://127.0.0.1:11434/api/tags"
+DEFAULT_MODEL = "qwen3:4b"
+REQUEST_TIMEOUT_SECONDS = 180

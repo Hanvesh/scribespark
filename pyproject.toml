@@ -1,7 +1,7 @@
 [project]
 name = "scribespark"
-version = "1.0.0"
-description = "A local-first AI writing assistant for Ubuntu Wayland"
+version = "1.1.0"
+description = "Extensible AI writing assistant for Ubuntu Wayland"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }

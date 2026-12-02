@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+  <title id="title">ScribeSpark full editor</title>
+  <desc id="desc">The ScribeSpark full editor provides provider configuration, writing style controls, source text, and optimized output.</desc>
+  <rect width="960" height="560" fill="#0b1120"/>
+  <rect x="55" y="35" width="850" height="490" rx="15" fill="#111827" stroke="#475569" stroke-width="2"/>
+  <text x="85" y="84" font-family="sans-serif" font-size="27" font-weight="700" fill="#ffffff">✦ ScribeSpark</text>
+  <text x="85" y="112" font-family="sans-serif" font-size="14" fill="#cbd5e1">AI writing assistant · choose the provider you trust</text>
+  <rect x="580" y="68" width="140" height="36" rx="8" fill="#2563eb"/>
+  <text x="650" y="91" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">AI providers</text>
+  <rect x="732" y="68" width="80" height="36" rx="8" fill="#2563eb"/>
+  <text x="772" y="91" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">Limits</text>
+  <text x="85" y="152" font-family="sans-serif" font-size="14" fill="#e2e8f0">Writing style</text>
+  <rect x="178" y="128" width="205" height="38" rx="8" fill="#1e293b" stroke="#475569"/>
+  <text x="196" y="152" font-family="sans-serif" font-size="14" fill="#f8fafc">Professional</text>
+  <text x="410" y="152" font-family="sans-serif" font-size="14" fill="#e2e8f0">Model</text>
+  <rect x="461" y="128" width="195" height="38" rx="8" fill="#1e293b" stroke="#475569"/>
+  <text x="480" y="152" font-family="sans-serif" font-size="14" fill="#f8fafc">default</text>
+  <rect x="670" y="128" width="142" height="38" rx="8" fill="#2563eb"/>
+  <text x="741" y="152" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">Refresh models</text>
+  <text x="85" y="204" font-family="sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">YOUR TEXT</text>
+  <rect x="85" y="216" width="730" height="92" rx="8" fill="#1e293b" stroke="#475569"/>
+  <text x="103" y="247" font-family="sans-serif" font-size="15" fill="#cbd5e1">Paste text here, or invoke the Wayland selection shortcut…</text>
+  <rect x="85" y="321" width="730" height="39" rx="8" fill="#2563eb"/>
+  <text x="450" y="347" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">✦  Optimize text</text>
+  <text x="85" y="391" font-family="sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">OPTIMIZED RESULT</text>
+  <rect x="85" y="403" width="730" height="74" rx="8" fill="#1e293b" stroke="#475569"/>
+  <text x="103" y="434" font-family="sans-serif" font-size="15" fill="#94a3b8">Your improved text will stream here…</text>
+  <text x="85" y="505" font-family="sans-serif" font-size="12" fill="#94a3b8">Wayland-safe workflow: copy the result, return to the original app and press Ctrl+V.</text>
+</svg>

@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-exec .venv/bin/python app.py
+if [[ ! -x .venv/bin/python ]]; then
+  echo "Environment missing. Run ./install.sh first."
+  exit 1
+fi
+exec .venv/bin/python app.py "$@"

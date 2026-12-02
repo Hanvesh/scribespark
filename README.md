@@ -1,232 +1,98 @@
-# ScribeSpark
+# ScribeSpark for Ubuntu Wayland
 
-**A local-first AI writing assistant for Ubuntu Wayland.**
+A PySide6 desktop writing assistant with selection capture, streaming output, provider selection, secure key storage, and local daily usage guardrails.
 
-Select text in any application, invoke an Ubuntu custom keyboard shortcut, and optimize it with a local Ollama model. ScribeSpark does not use ChatGPT, OpenAI API keys, cloud inference, or paid API services.
+## Screenshots
+
+**Compact selection rewrite dialog**
+
+![Compact ScribeSpark rewrite dialog](assets/compact-rewrite-dialog.svg)
+
+**Full editor**
+
+![ScribeSpark full editor](assets/full-editor.svg)
 
 ## Features
 
-- Wayland-first selection capture using `wl-paste` and the Wayland primary selection.
-- Ubuntu GNOME custom keyboard shortcut integration.
-- Local inference through Ollama.
-- Writing modes: Professional, Concise, Technical, Grammar, Jira, and Casual.
-- Copy optimized text for pasting back into the original application.
-- Standalone mode: paste text into ScribeSpark and optimize it.
-- No text history or database by default.
-- No API keys or cloud service configuration.
+- Rewrite selected text from an Ubuntu Wayland shortcut in a compact dialog.
+- Stream responses from Codex, Cursor, Kiro, Ollama, and OpenAI-compatible providers.
+- Open the full editor from the compact dialog to adjust settings, style, or model.
+- Copy results through the Wayland clipboard for a safe paste-back workflow.
+- Track local daily token usage by provider.
 
-## Wayland behavior and limitation
+## AI providers
 
-ScribeSpark reads the Wayland **primary selection** using `wl-paste --primary`. If that is empty, it falls back to the regular clipboard. `wl-clipboard` provides `wl-copy` and `wl-paste` for Wayland clipboard operations.
+| Provider | Authentication | Notes |
+|---|---|---|
+| ChatGPT / Codex | `codex login` browser sign-in | Uses the installed Codex CLI and eligible ChatGPT plan limits. Requires the Codex CLI. |
+| Cursor | `agent login` browser sign-in | Uses Cursor CLI print mode. Availability and model access follow the installed CLI and Cursor account. |
+| Kiro | Kiro API key in Settings | Kiro documents API-key use in headless mode; eligible key usage is deducted from Kiro subscription credits. |
+| Ollama | Local Ollama server | No API key; runs locally. |
+| OpenAI-compatible API | API key | Separate provider/API billing may apply. |
 
-Wayland intentionally restricts arbitrary applications from reading global keyboard events, focusing other windows, or injecting keystrokes. Therefore, ScribeSpark does **not** pretend to perform silent cross-application replacement. Instead, the **Copy optimized text** action puts the result on the clipboard; return to the original application and press `Ctrl+V`.
+ScribeSpark invokes only documented local CLI interfaces. It does not inspect browser cookies, extract private app tokens, or impersonate another product's private API. Subscription entitlements, model availability, CLI versions and rate limits remain controlled by each provider.
 
-The custom shortcut launches ScribeSpark with the selected text piped through standard input. This avoids placing selected text in process arguments.
+### Install provider CLIs
 
-## Requirements
+Install and authenticate each provider using its official documentation:
 
-- Ubuntu running Wayland.
-- Python 3.10+.
-- Ollama.
-- Internet access only for installing dependencies and downloading the model.
-- Suggested starting point: 16 GB RAM. Model performance depends on hardware.
+- Codex CLI: https://developers.openai.com/codex/cli
+- Cursor CLI: https://cursor.com/docs/cli/overview
+- Kiro CLI: https://kiro.dev/docs/cli/quick-start/
 
-## 1. Install system dependencies
+For ChatGPT subscription access, run `codex login` in a terminal and complete the browser sign-in. ScribeSpark calls `codex exec` in read-only mode for text optimization.
 
-From the project directory:
+For Cursor, run `agent login` and complete browser sign-in. ScribeSpark calls `agent -p` in non-interactive print mode.
 
-```bash
-sudo apt update
-sudo apt install -y python3 python3-venv python3-pip wl-clipboard
-```
+For Kiro, create a CLI API key in the Kiro web app and enter it in ScribeSpark settings. Kiro's documentation states that headless mode uses `KIRO_API_KEY` and consumes eligible subscription credits. The key is stored in the OS keyring by ScribeSpark.
 
-Confirm Wayland:
+## Install
 
 ```bash
-echo "$XDG_SESSION_TYPE"
-```
-
-Expected output:
-
-```text
-wayland
-```
-
-## 2. Install Ollama and download a model
-
-Install Ollama if it is not already installed:
-
-```bash
-curl -fsSL https://ollama.com/install.sh | sh
-```
-
-Start/check the service:
-
-```bash
-sudo systemctl enable --now ollama
-```
-
-Download the default model:
-
-```bash
-ollama pull qwen3:4b
-```
-
-Check:
-
-```bash
-ollama list
-curl http://localhost:11434/api/tags
-```
-
-If your computer has limited memory, try a smaller model supported by Ollama, then update `DEFAULT_MODEL` in `config.py`.
-
-## 3. Install ScribeSpark
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-## 4. Run the desktop application
-
-```bash
+sudo apt install -y python3 python3-venv python3-pip wl-clipboard gnome-keyring libnotify-bin
+./install.sh
 ./run.sh
 ```
 
-Paste text into the Original text field, choose a writing mode, and click **Optimize**.
+The installer creates `.venv` and installs Python requirements. A working desktop Secret Service/keyring is required for API keys.
 
-## 5. Configure the Ubuntu Wayland shortcut
+## Use
 
-ScribeSpark includes a selection launcher:
+1. Open **Settings · AI providers**.
+2. Select ChatGPT/Codex, Cursor, Kiro, Ollama, or an OpenAI-compatible API.
+3. Complete the provider-specific authentication described above.
+4. Test the connection and select **Use this provider**.
+5. Paste text or select text in another app and invoke the Wayland shortcut.
+6. Choose a writing style, optimize, then copy and paste the result back.
 
-```text
-scripts/optimize-selection.sh
-```
+## Wayland selection shortcut
 
-Find the absolute project path:
+Configure a desktop keyboard shortcut to run the absolute path printed by:
 
 ```bash
 realpath scripts/optimize-selection.sh
 ```
 
-In Ubuntu GNOME:
+Suggested shortcut: `Ctrl+Shift+O`.
 
-1. Open **Settings → Keyboard**.
-2. Open **View and Customize Shortcuts**.
-3. Select **Custom Shortcuts**.
-4. Add a shortcut:
-   - Name: `ScribeSpark – Optimize selected text`
-   - Command: the absolute path printed above
-   - Shortcut: `Ctrl + Shift + O`
+The shortcut opens a compact rewrite dialog instead of the full editor. Use **Copy & return** to copy the rewrite and close the dialog, then press `Ctrl+V` in the original field. Select the **↗** icon to open the full editor when you need to change settings, style, or model.
 
-Now select text in an application and press `Ctrl+Shift+O`. ScribeSpark should open with the selected text loaded. It optimizes immediately when launched with a selection.
+Wayland-safe behavior: ScribeSpark copies the result to the clipboard. Return to the source application and press `Ctrl+V`; it does not attempt unsupported synthetic typing.
 
-### How selection capture works
+## Usage tracking
 
-The launcher tries, in order:
+Daily token limits are local guardrails. CLI-based providers may not expose token usage to ScribeSpark, so their usage is shown as an estimate. This is not an exact billing meter and cannot guarantee provider spend limits. Use each provider's own account usage controls as the authoritative source.
 
-1. Wayland primary selection (`wl-paste --primary --no-newline`).
-2. Regular clipboard (`wl-paste --no-newline`).
+## Security
 
-If both are empty, it shows a desktop notification and exits. Primary selection support depends on the application and compositor. If a particular application does not expose selected text through the primary selection, copy the text with `Ctrl+C` and invoke the shortcut again.
+- API keys are stored through the desktop OS keyring; no plaintext fallback is provided.
+- Provider CLIs manage their own sign-in sessions.
+- Do not commit `.env`, local settings, keyring exports, or CLI auth caches.
+- Cloud providers receive the text you submit for optimization.
 
-## 6. Copy / replace the selected text
+## Notes and limitations
 
-After optimization:
-
-- **Copy optimized text** places the result on the Wayland clipboard.
-- Return to the original application and press `Ctrl+V` to replace the selected text.
-- **Copy & close** copies the result and closes ScribeSpark.
-
-This manual paste step is intentional: standard Wayland does not provide unrestricted cross-application keystroke injection or window activation. ScribeSpark does not install privileged input drivers or request root access for synthetic keyboard input.
-
-## 7. Project structure
-
-```text
-scribespark/
-├── app.py
-├── config.py
-├── requirements.txt
-├── run.sh
-├── install.sh
-├── .gitignore
-├── LICENSE
-├── README.md
-├── core/
-│   ├── __init__.py
-│   ├── ai_engine.py
-│   └── clipboard.py
-├── desktop/
-│   ├── __init__.py
-│   ├── main_window.py
-│   └── worker.py
-└── scripts/
-    └── optimize-selection.sh
-```
-
-## 8. Troubleshooting
-
-### `wl-paste` is not found
-
-```bash
-sudo apt install wl-clipboard
-```
-
-### No selected text is detected
-
-Check whether the selected text is exposed as a primary selection:
-
-```bash
-wl-paste --primary --no-newline
-```
-
-If it prints nothing, copy the text using `Ctrl+C`, then run the shortcut again. Some applications do not publish a primary selection.
-
-### Ollama connection error
-
-```bash
-sudo systemctl status ollama
-sudo systemctl restart ollama
-ollama pull qwen3:4b
-```
-
-### Model is slow
-
-Try a smaller model available in Ollama and change `DEFAULT_MODEL` in `config.py`. The first request may take longer while the model loads into memory.
-
-## Privacy
-
-- ScribeSpark sends prompts only to the local Ollama endpoint at `http://127.0.0.1:11434`.
-- No OpenAI or ChatGPT integration exists in this project.
-- No API keys, tokens, or credentials are required.
-- Text is not persisted by ScribeSpark.
-- The selection launcher pipes text through standard input rather than putting it in command-line arguments.
-
-## Development
-
-```bash
-source .venv/bin/activate
-python -m compileall app.py core desktop
-```
-
-## Publish to GitHub
-
-Suggested repository:
-
-`https://github.com/Hanvesh/scribespark`
-
-Create an empty repository named `scribespark` under your GitHub account, then from this project directory:
-
-```bash
-git init
-git add .
-git commit -m "Initial ScribeSpark Wayland desktop assistant"
-git branch -M main
-git remote add origin https://github.com/Hanvesh/scribespark.git
-git push -u origin main
-```
-
-Do not commit `.venv`, local model files, API keys, or personal settings. The included `.gitignore` excludes common local artifacts.
+- Codex, Cursor and Kiro CLI behavior can change between releases. If a CLI updates its flags or output format, update the corresponding adapter and run a connection test.
+- ScribeSpark does not guarantee every provider subscription supports every model or request type.
+- CLI adapters run a constrained text-only prompt. Codex is invoked with a read-only sandbox and ScribeSpark does not request repository edits.
+- The daily cap is a best-effort local limit. For providers without usage metadata, estimates are used.

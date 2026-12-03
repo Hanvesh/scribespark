@@ -24,7 +24,7 @@ A PySide6 desktop writing assistant with selection capture, streaming output, pr
 
 The following items are planned and are not part of the current release:
 
-- A separate reply-to-selection shortcut and compact reply dialog with selectable response tones.
+- A separate reply-to-selection shortcut (`Ctrl+Alt+R`) and compact reply dialog with selectable response tones.
 - A main-window daily usage page with provider-reported and estimated token totals.
 - Multiple named profiles for supported provider types, so separate work, personal, local, and API configurations can retain their own model, limit, and usage data.
 
